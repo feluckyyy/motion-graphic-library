@@ -100,8 +100,18 @@
     cursor:pointer; text-decoration:none; color:#1c1915; background:#f4efe6;
   }
   .preview-bar button.ghost { background: transparent; color:#f4efe6; border:1px solid rgba(244,239,230,.25); }
-  .frame-wrap { aspect-ratio: 16/9; background:#000; }
-  .frame-wrap iframe { width:100%; height:100%; border:0; }
+  .frame-wrap {
+    position:relative; aspect-ratio: 16/9; overflow:hidden; background:#000;
+  }
+  /* The 1920x1080 iframe is absolutely positioned at 0,0 and scaled from its
+     top-left; JS adds a pixel translate so the scaled frame is centered.
+     (Grid/flex centering is unreliable for an item larger than its container.) */
+  #pv-frame {
+    position:absolute; left:0; top:0;
+    width:1920px; height:1080px; border:0; display:block;
+    max-width:none; max-height:none;
+    transform-origin: 0 0;
+  }
   .preview-foot { padding: 12px 18px; color:#b7aea2; font-size:12px; background:#221e19; }
   footer {
     margin-top: 48px; padding-top: 20px; border-top:1px solid var(--line);
@@ -210,12 +220,25 @@ function render(){
   requestAnimationFrame(scaleThumbs);
 }
 
+const frameWrap = frame.parentElement;
+function scalePreview(){
+  if (!drawer.classList.contains('open')) return;
+  const ww = frameWrap.clientWidth, wh = frameWrap.clientHeight;
+  const s = Math.min(ww / 1920, wh / 1080);
+  const x = (ww - 1920 * s) / 2;
+  const y = (wh - 1080 * s) / 2;
+  frame.style.transformOrigin = '0 0';
+  frame.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + s + ')';
+}
+
 function openPreview(t){
   document.getElementById('pv-title').textContent = t.title;
   document.getElementById('pv-meta').textContent = t.meta + ' · ' + t.path;
   document.getElementById('pv-open').href = t.path;
   frame.src = t.path;
   drawer.classList.add('open');
+  scalePreview();
+  requestAnimationFrame(scalePreview);
 }
 function closePreview(){
   drawer.classList.remove('open');
@@ -232,7 +255,8 @@ document.getElementById('pv-close').onclick = closePreview;
 document.getElementById('pv-replay').onclick = () => { frame.src = frame.src; };
 drawer.addEventListener('click', e => { if (e.target === drawer) closePreview(); });
 window.addEventListener('keydown', e => { if (e.key==='Escape') closePreview(); });
-window.addEventListener('resize', scaleThumbs);
+frame.addEventListener('load', scalePreview);
+window.addEventListener('resize', () => { scaleThumbs(); scalePreview(); });
 render();
 </script>
 </body>
