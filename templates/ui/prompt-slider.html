@@ -125,14 +125,9 @@
       <div class="meta">maps to ~19:47 · slider + prompt card</div>
     </div>
   </div>
+<script src="../../assets/fit.js"></script>
 <script>
 (function(){
-  const stage = document.getElementById('stage');
-  function fit(){
-    const s = Math.min(window.innerWidth/1920, window.innerHeight/1080);
-    stage.style.transform = 'scale('+s+')';
-  }
-  fit(); window.addEventListener('resize', fit);
   const val = document.getElementById('val');
   let n=0; const t=setInterval(()=>{ n=Math.min(72,n+2); val.textContent=n+'%'; if(n>=72) clearInterval(t); }, 50);
 })();
