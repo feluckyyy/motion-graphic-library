@@ -1,36 +1,38 @@
-/* Fit the 1920x1080 .stage.
-   - Embedded (inside an iframe, e.g. homepage thumbnails / preview drawer):
-     do NOT scale here. Force the document to exactly 1920x1080 and pin the
-     stage to the top-left. The parent page scales the iframe itself.
-   - Top-level (opened in its own tab): scale + center the stage in the window. */
+/* Fit the 1920×1080 #stage into whatever viewport this page has —
+   homepage thumbnail iframe, preview drawer iframe, or a top-level tab.
+   Always: size html/body/wrap to the viewport, then pixel-translate + scale
+   the fixed design stage from top-left so the full frame is visible. */
 (function () {
-  function isEmbedded() {
-    try {
-      if (window.frameElement) return true;
-    } catch (e) {
-      return true; // cross-origin parent -> we are embedded
-    }
-    try {
-      return window.self !== window.top;
-    } catch (e) {
-      return true;
-    }
-  }
-
-  var embedded = isEmbedded();
+  var W = 1920, H = 1080;
 
   function set(el, props) {
     if (!el) return;
     for (var k in props) el.style.setProperty(k, props[k], 'important');
   }
 
-  function fitEmbedded() {
+  function fit() {
     var stage = document.getElementById('stage');
+    if (!stage) return;
     var wrap = document.querySelector('.stage-wrap');
-    var fixed = { width: '1920px', height: '1080px', overflow: 'hidden', margin: '0', padding: '0' };
-    set(document.documentElement, fixed);
-    set(document.body, fixed);
-    set(wrap, { width: '1920px', height: '1080px', overflow: 'hidden', position: 'relative' });
+    var ww = window.innerWidth || document.documentElement.clientWidth || W;
+    var wh = window.innerHeight || document.documentElement.clientHeight || H;
+    if (ww < 2 || wh < 2) return;
+
+    set(document.documentElement, {
+      width: '100%', height: '100%', overflow: 'hidden', margin: '0', padding: '0'
+    });
+    set(document.body, {
+      width: '100%', height: '100%', overflow: 'hidden', margin: '0', padding: '0'
+    });
+    set(wrap, {
+      width: '100%', height: '100%', overflow: 'hidden',
+      position: 'relative', margin: '0', padding: '0'
+    });
+
+    var s = Math.min(ww / W, wh / H);
+    var x = (ww - W * s) / 2;
+    var y = (wh - H * s) / 2;
+
     set(stage, {
       position: 'absolute',
       left: '0px',
@@ -38,26 +40,11 @@
       right: 'auto',
       bottom: 'auto',
       margin: '0',
-      width: '1920px',
-      height: '1080px',
-      transform: 'none',
-      'transform-origin': 'top left'
+      width: W + 'px',
+      height: H + 'px',
+      'transform-origin': '0 0',
+      transform: 'translate(' + x + 'px, ' + y + 'px) scale(' + s + ')'
     });
-  }
-
-  function fitTopLevel() {
-    var stage = document.getElementById('stage');
-    if (!stage) return;
-    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-    stage.style.left = '50%';
-    stage.style.top = '50%';
-    stage.style.transformOrigin = 'center center';
-    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
-  }
-
-  function fit() {
-    if (embedded) fitEmbedded();
-    else fitTopLevel();
   }
 
   if (document.readyState === 'loading') {
@@ -65,4 +52,8 @@
   }
   fit();
   window.addEventListener('resize', fit);
+  // Re-fit after fonts/layout settle (drawer open, late iframe size)
+  window.addEventListener('load', fit);
+  setTimeout(fit, 50);
+  setTimeout(fit, 250);
 })();
