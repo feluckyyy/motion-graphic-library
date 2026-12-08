@@ -7,7 +7,7 @@
 ## 怎么打开
 
 1. 用浏览器直接打开 `index.html`（本地文件协议即可）。
-2. 在首页按分类筛选，点击卡片可预览；也可点「新标签打开」进入 1920×1080 舞台页。
+2. 在首页按分类筛选，点击卡片可预览；也可点「新标签页打开」进入 1920×1080 舞台页。
 3. 若缩略图空白，多半是浏览器限制了 iframe 嵌套本地文件——用任意静态服务器打开更稳，例如：
    ```bash
    cd motion-graphic-library && python3 -m http.server 8765
@@ -26,7 +26,7 @@
 | Compare wipe（~20:11） | `templates/ui/compare-wipe.html` |
 | Paper + grain + lifted cards + Chakra Petch（~28:09） | `assets/shared.css` + 各模板 |
 | “Stop hiring more people…”（~29:42） | `templates/emphasis/big-statement.html` |
-| 分类：explanatory / illustrative / process / UI / emphasis | `templates/` 下五个文件夹 |
+| 分类：强调 / 流程 / 界面 / 说明 / 示意（文件夹名仍为英文） | `templates/` 下五个文件夹 |
 
 占位文案统一使用 `example.org` / `example-repo`，与片中要求一致。
 
@@ -36,7 +36,7 @@
 2. 用系统录屏或 OBS 录 3–8 秒循环动画。
 3. 导出为 ProRes / 带透明通道的格式（若模板有透明需求可再改背景）。
 4. 把 A-roll 交给模型生成**带时间戳的切点与逐字稿**，按剪辑准则滤掉口误与重录。
-5. 听台词选对应 GFX（例如讲漏斗就叠 HN Funnel），铺在时间线上。
+5. 听台词选对应的动态图形（例如讲漏斗就叠 HN 漏斗），铺在时间线上。
 
 ## 视觉系统速查
 
