@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Big Statement · Emphasis</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { display:grid; place-items:center; padding: 80px; }
+  .card {
+    position:relative; z-index:2; width: 1480px; padding: 90px 100px;
+    opacity:0; transform: translateY(28px) scale(.98);
+    animation: in .75s .15s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .outline {
+    position:absolute; inset: 24px; border: 2px solid rgba(196,92,38,.35);
+    border-radius: 14px; pointer-events:none;
+    animation: pulse 2.4s .8s ease-in-out infinite;
+  }
+  .badge { margin-bottom: 28px; }
+  h1 {
+    font-size: 78px; line-height: 1.08; max-width: 16ch;
+  }
+  h1 span {
+    color: var(--accent-deep);
+    display:inline-block;
+    border-bottom: 6px solid rgba(196,92,38,.35);
+  }
+  .sub {
+    margin-top: 36px; font-size: 28px; color: var(--ink-soft); max-width: 40ch;
+  }
+  @keyframes in{to{opacity:1;transform:none}}
+  @keyframes pulse{50%{opacity:.55}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain"></div>
+    <div class="card">
+      <div class="outline"></div>
+      <div class="badge">EMPHASIS · example.org</div>
+      <h1>Stop hiring more people, <span>start building better systems</span></h1>
+      <p class="sub">One of the emphasis cards generated while expanding the library to ~50 templates.</p>
+    </div>
+    <div class="meta">maps to ~29:42 · emphasis example</div>
+  </div>
+</div>
+<script>
+(function(){const s=document.getElementById('stage');function f(){const k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform='scale('+k+')';}f();addEventListener('resize',f);})();
+</script>
+</body>
+</html>

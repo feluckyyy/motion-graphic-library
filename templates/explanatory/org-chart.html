@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Org Chart · Explanatory</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { padding: 80px 100px; }
+  .head { position:relative; z-index:2; margin-bottom: 40px; opacity:0; animation:fade .5s forwards; }
+  .head h1 { font-size:46px; margin-top:12px; }
+  .grid {
+    position:relative; z-index:2;
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 20px;
+  }
+  .top {
+    position:relative; z-index:2; width: 420px; margin: 0 auto 30px; padding: 28px;
+    text-align:center; opacity:0; animation:rise .5s .1s forwards;
+  }
+  .top h2 { font-size:28px; }
+  .top p { color:var(--ink-soft); margin-top:6px; font-size:18px; }
+  .unit {
+    padding: 28px; min-height: 220px; opacity:0; transform:translateY(16px);
+    animation: rise .5s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .unit:nth-child(1){animation-delay:.25s}
+  .unit:nth-child(2){animation-delay:.4s}
+  .unit:nth-child(3){animation-delay:.55s}
+  .unit h3 { font-size:26px; margin-bottom: 14px; color: var(--accent-deep); }
+  .unit li { list-style:none; font-size:20px; color:var(--ink-soft); padding: 8px 0; border-top:1px solid var(--line); }
+  .connector {
+    position:relative; z-index:1; height: 40px; display:flex; justify-content:center;
+  }
+  .connector span { width:2px; background: var(--accent); opacity:.5; }
+  @keyframes fade{to{opacity:1}}
+  @keyframes rise{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain"></div>
+    <div class="head">
+      <div class="badge">EXPLANATORY · example.org</div>
+      <h1>Agent org for a 50-template sprint</h1>
+    </div>
+    <div class="card top"><h2>Lead designer agent</h2><p>locks paper · grain · Chakra Petch</p></div>
+    <div class="connector"><span></span></div>
+    <div class="grid">
+      <div class="card unit"><h3>Emphasis ×10</h3><ul><li>statements</li><li>stats</li><li>quotes</li></ul></div>
+      <div class="card unit"><h3>Process ×10</h3><ul><li>steps</li><li>trees</li><li>timelines</li></ul></div>
+      <div class="card unit"><h3>UI ×10</h3><ul><li>windows</li><li>sliders</li><li>lower-thirds</li></ul></div>
+    </div>
+    <div class="meta">maps to ~29:11 · 5 sub-agents × 10</div>
+  </div>
+</div>
+<script>
+(function(){const s=document.getElementById('stage');function f(){const k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform='scale('+k+')';}f();addEventListener('resize',f);})();
+</script>
+</body>
+</html>

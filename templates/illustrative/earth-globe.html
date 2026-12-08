@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Earth Emphasis · Illustrative</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { display:grid; grid-template-columns: 1.05fr 0.95fr; align-items:center; padding: 80px 110px; gap: 40px; }
+  .copy { position:relative; z-index:2; opacity:0; animation: rise .7s .1s forwards; }
+  .copy h1 { font-size: 64px; line-height:1.08; margin: 18px 0 24px; }
+  .copy p { font-size: 26px; color: var(--ink-soft); line-height:1.45; max-width: 22ch; }
+  .globe-wrap {
+    position:relative; z-index:2; width: 620px; height: 620px; margin: 0 auto;
+    opacity:0; animation: rise .8s .25s forwards;
+  }
+  .globe {
+    width:100%; height:100%; border-radius:50%;
+    background:
+      radial-gradient(circle at 30% 28%, rgba(255,255,255,.55), transparent 28%),
+      radial-gradient(circle at 65% 70%, #9ec9a8, #3f7d5a 45%, #24503a 78%);
+    box-shadow: inset -30px -20px 60px rgba(28,25,21,.25), var(--shadow);
+    position:relative; overflow:hidden;
+  }
+  .globe::before {
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 18% 12% at 28% 42%, #f4efe6 40%, transparent 42%),
+      radial-gradient(ellipse 22% 14% at 58% 36%, #f4efe6 40%, transparent 42%),
+      radial-gradient(ellipse 16% 20% at 72% 58%, #f4efe6 40%, transparent 42%),
+      radial-gradient(ellipse 28% 12% at 40% 68%, #f4efe6 40%, transparent 42%);
+    opacity: .85;
+    animation: drift 8s linear infinite;
+  }
+  .ring {
+    position:absolute; inset: -18px;
+    border: 2px dashed rgba(196,92,38,.45);
+    border-radius:50%;
+    animation: spin 16s linear infinite;
+  }
+  .dot {
+    position:absolute; width:16px; height:16px; border-radius:50%;
+    background: var(--accent); box-shadow: 0 0 0 8px rgba(196,92,38,.18);
+    top: 18%; left: 62%;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  .stat {
+    margin-top: 36px; display:flex; gap:18px; flex-wrap:wrap;
+  }
+  .stat .card { padding: 18px 22px; font-size:20px; }
+  .stat strong { color: var(--accent-deep); }
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes drift{to{transform:translateX(-40px)}}
+  @keyframes pulse{50%{transform:scale(1.15)}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain"></div>
+    <div class="copy">
+      <div class="badge">ILLUSTRATIVE · example.org</div>
+      <h1>Ship once.<br/>Reach everywhere.</h1>
+      <p>One HTML graphic. Recorded once. Dropped into every market cut.</p>
+      <div class="stat">
+        <div class="card"><strong>24</strong> locales</div>
+        <div class="card"><strong>1</strong> source template</div>
+      </div>
+    </div>
+    <div class="globe-wrap">
+      <div class="ring"></div>
+      <div class="globe"><div class="dot"></div></div>
+    </div>
+    <div class="meta">maps to ~19:25 · earth graphic</div>
+  </div>
+</div>
+<script>
+(function(){const s=document.getElementById('stage');function f(){const k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform='scale('+k+')';}f();addEventListener('resize',f);})();
+</script>
+</body>
+</html>

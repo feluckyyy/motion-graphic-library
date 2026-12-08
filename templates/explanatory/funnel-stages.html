@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Funnel Stages · Explanatory</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { padding: 90px 140px; }
+  .head { position:relative; z-index:2; margin-bottom: 50px; opacity:0; animation:fade .5s forwards; }
+  .head h1 { font-size:48px; margin-top:12px; }
+  .stack { position:relative; z-index:2; display:grid; gap: 16px; place-items:center; }
+  .layer {
+    height: 110px; border-radius: 18px; display:grid; place-items:center;
+    color:#fff; font-size: 28px; font-weight:600; box-shadow: var(--shadow-soft);
+    opacity:0; transform:scaleX(.92); animation: in .5s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .layer:nth-child(1){ width: 1400px; background: linear-gradient(90deg,#c45c26,#e08a4f); animation-delay:.15s }
+  .layer:nth-child(2){ width: 1120px; background: linear-gradient(90deg,#b55322,#d9874c); animation-delay:.3s }
+  .layer:nth-child(3){ width: 860px; background: linear-gradient(90deg,#9f481d,#c97440); animation-delay:.45s }
+  .layer:nth-child(4){ width: 620px; background: linear-gradient(90deg,#8f3d12,#b86335); animation-delay:.6s }
+  @keyframes fade{to{opacity:1}}
+  @keyframes in{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain"></div>
+    <div class="head">
+      <div class="badge">EXPLANATORY · example.org</div>
+      <h1>Content → cut → graphic → publish</h1>
+    </div>
+    <div class="stack">
+      <div class="layer">Ideation · many drafts</div>
+      <div class="layer">Selection · taste is cheap</div>
+      <div class="layer">Assembly · matched GFX</div>
+      <div class="layer">Publish · one polished cut</div>
+    </div>
+    <div class="meta">category · explanatory / funnel stages</div>
+  </div>
+</div>
+<script>
+(function(){const s=document.getElementById('stage');function f(){const k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform='scale('+k+')';}f();addEventListener('resize',f);})();
+</script>
+</body>
+</html>

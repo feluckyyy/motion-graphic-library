@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Prompt Card + Slider · UI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { display: grid; place-items: center; }
+  .layout {
+    width: 1280px;
+    display: grid;
+    gap: 36px;
+    position: relative;
+    z-index: 2;
+  }
+  .prompt {
+    padding: 42px 48px;
+    transform: translateY(24px);
+    opacity: 0;
+    animation: rise 0.7s 0.15s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .prompt .label { color: var(--accent); font-size: 20px; font-weight: 600; margin-bottom: 14px; }
+  .prompt h1 { font-size: 42px; line-height: 1.15; margin-bottom: 18px; }
+  .prompt p { font-size: 24px; color: var(--ink-soft); line-height: 1.45; max-width: 52ch; }
+  .prompt .repo {
+    margin-top: 28px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--paper-deep);
+    border: 1px solid var(--line);
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+  .slider-card {
+    padding: 32px 40px;
+    transform: translateY(24px);
+    opacity: 0;
+    animation: rise 0.7s 0.35s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 22px;
+  }
+  .slider-head h2 { font-size: 28px; }
+  .slider-head span { font-size: 22px; color: var(--accent); font-weight: 600; }
+  .track {
+    height: 14px;
+    border-radius: 999px;
+    background: var(--paper-deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+    border-radius: 999px;
+    animation: fill 2.2s 0.6s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .knob {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    width: 28px;
+    height: 28px;
+    margin-top: -14px;
+    margin-left: -14px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 3px solid var(--accent);
+    box-shadow: var(--shadow-soft);
+    animation: knob 2.2s 0.6s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+    font-size: 16px;
+    color: var(--ink-faint);
+  }
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fill { to { width: 72%; } }
+  @keyframes knob { to { left: 72%; } }
+</style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <div class="grain"></div>
+      <div class="layout">
+        <div class="card prompt">
+          <div class="label">PROMPT · example.org</div>
+          <h1>Refactor example-repo into agent-ready modules</h1>
+          <p>Keep public APIs stable. Split orchestration from tools. Add typed contracts for every handoff. Prefer small files over clever abstractions.</p>
+          <div class="repo">
+            <span class="chip">repo: example-repo</span>
+            <span class="chip">org: example.org</span>
+            <span class="chip">mode: careful</span>
+          </div>
+        </div>
+        <div class="card slider-card">
+          <div class="slider-head">
+            <h2>Autonomy slider</h2>
+            <span id="val">72%</span>
+          </div>
+          <div class="track">
+            <div class="fill"></div>
+            <div class="knob"></div>
+          </div>
+          <div class="ticks"><span>Ask first</span><span>Draft</span><span>Act</span></div>
+        </div>
+      </div>
+      <div class="meta">maps to ~19:47 · slider + prompt card</div>
+    </div>
+  </div>
+<script>
+(function(){
+  const stage = document.getElementById('stage');
+  function fit(){
+    const s = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    stage.style.transform = 'scale('+s+')';
+  }
+  fit(); window.addEventListener('resize', fit);
+  const val = document.getElementById('val');
+  let n=0; const t=setInterval(()=>{ n=Math.min(72,n+2); val.textContent=n+'%'; if(n>=72) clearInterval(t); }, 50);
+})();
+</script>
+</body>
+</html>

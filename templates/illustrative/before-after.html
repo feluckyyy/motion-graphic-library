@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Before / After · Illustrative</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { padding: 90px 110px; }
+  .head { position:relative; z-index:2; margin-bottom: 40px; opacity:0; animation:fade .5s forwards; }
+  .head h1 { font-size:48px; margin-top:12px; }
+  .cols {
+    position:relative; z-index:2; display:grid; grid-template-columns:1fr 80px 1fr; gap: 20px; align-items:stretch;
+  }
+  .panel {
+    padding: 40px; min-height: 520px; opacity:0; animation: rise .6s forwards;
+  }
+  .panel.before { animation-delay:.15s; background: #ebe4d6; }
+  .panel.after { animation-delay:.35s; }
+  .panel h2 { font-size:28px; margin-bottom: 24px; }
+  .panel ul { list-style:none; display:grid; gap:16px; }
+  .panel li {
+    padding: 16px 18px; border-radius:12px; background: rgba(255,255,255,.55);
+    font-size:22px; color: var(--ink-soft);
+  }
+  .panel.after li { background: rgba(196,92,38,.08); color: var(--ink); font-weight:500; }
+  .arrow {
+    display:grid; place-items:center; font-size:48px; color: var(--accent);
+    opacity:0; animation: fade .4s .4s forwards;
+  }
+  @keyframes fade{to{opacity:1}}
+  @keyframes rise{to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain"></div>
+    <div class="head">
+      <div class="badge">ILLUSTRATIVE · example.org</div>
+      <h1>Manual edit vs GFX library</h1>
+    </div>
+    <div class="cols">
+      <div class="card panel before">
+        <h2>Before</h2>
+        <ul>
+          <li>Hunt stock motion packs</li>
+          <li>Rebuild titles every video</li>
+          <li>Style drifts week to week</li>
+          <li>Hours lost on polish</li>
+        </ul>
+      </div>
+      <div class="arrow">→</div>
+      <div class="card panel after">
+        <h2>After</h2>
+        <ul>
+          <li>Reusable HTML templates</li>
+          <li>Match GFX to transcript</li>
+          <li>Paper + grain locked</li>
+          <li>Ship more, look consistent</li>
+        </ul>
+      </div>
+    </div>
+    <div class="meta">category · illustrative / compare cards</div>
+  </div>
+</div>
+<script>
+(function(){const s=document.getElementById('stage');function f(){const k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform='scale('+k+')';}f();addEventListener('resize',f);})();
+</script>
+</body>
+</html>

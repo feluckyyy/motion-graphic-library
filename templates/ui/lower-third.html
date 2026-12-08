@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Lower Third · UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { background: #2a2621; }
+  .stage::before {
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(196,92,38,.18), transparent 50%);
+  }
+  .lt {
+    position:absolute; left: 100px; bottom: 140px; z-index:2;
+    display:flex; align-items:stretch; gap:0;
+    transform: translateX(-40px); opacity:0;
+    animation: slide .65s .2s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .accent-bar {
+    width: 10px; background: var(--accent); border-radius: 8px 0 0 8px;
+  }
+  .body {
+    background: var(--paper); padding: 22px 36px 22px 28px;
+    border-radius: 0 16px 16px 0; box-shadow: var(--shadow);
+    min-width: 520px;
+  }
+  .body h1 { font-size: 36px; }
+  .body p { margin-top: 4px; font-size: 20px; color: var(--ink-soft); }
+  .cam {
+    position:absolute; right: 90px; bottom: 90px; z-index:2;
+    width: 320px; height: 320px; border-radius: 24px;
+    background: linear-gradient(160deg, #3a342c, #1c1915);
+    border: 3px solid rgba(244,239,230,.2);
+    box-shadow: var(--shadow);
+    opacity:0; animation: fade .5s .45s forwards;
+  }
+  .cam span {
+    position:absolute; left:18px; bottom:16px; color:#f4efe6; font-size:16px; opacity:.7;
+  }
+  @keyframes slide{to{opacity:1;transform:none}}
+  @keyframes fade{to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain" style="opacity:.2; mix-blend-mode:soft-light"></div>
+    <div class="lt">
+      <div class="accent-bar"></div>
+      <div class="body">
+        <h1>Nick Saraev</h1>
+        <p>AI Video Editing · example.org</p>
+      </div>
+    </div>
+    <div class="cam"><span>face-cam on · lifted</span></div>
+    <div class="meta" style="color:#b7aea2">category · UI / lower-third</div>
+  </div>
+</div>
+<script>
+(function(){const s=document.getElementById('stage');function f(){const k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform='scale('+k+')';}f();addEventListener('resize',f);})();
+</script>
+</body>
+</html>
