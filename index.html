@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>动态图形素材库</title>
+<title>Motion Graphic Library · 动态图形素材库</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
@@ -18,7 +18,7 @@
     --accent-deep: #8f3d12;
     --line: rgba(28,25,21,.12);
     --shadow: 0 16px 40px rgba(28,25,21,.1);
-    --font: "Chakra Petch", "Segoe UI", system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+    --font: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
   }
   * { box-sizing: border-box; margin:0; padding:0; }
   body {
@@ -34,6 +34,17 @@
   }
   .shell { position:relative; z-index:1; max-width: 1280px; margin: 0 auto; padding: 48px 28px 80px; }
   header { display:grid; gap: 18px; margin-bottom: 36px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .lang {
+    display:inline-flex; align-items:center; padding:4px; border-radius:999px;
+    background: var(--card); border:1px solid var(--line); box-shadow: var(--shadow-soft, 0 4px 12px rgba(28,25,21,.06));
+  }
+  .lang a, .lang span {
+    display:inline-flex; align-items:center; padding:6px 14px; border-radius:999px;
+    font-size:13px; font-weight:600; text-decoration:none; color: var(--ink-soft); letter-spacing:.02em;
+  }
+  .lang a:hover { color: var(--accent-deep); }
+  .lang .cur { background: var(--accent); color:#fff; }
   .eyebrow {
     display:inline-flex; align-items:center; gap:8px;
     padding: 8px 14px; border-radius:999px; width:max-content;
@@ -120,7 +131,10 @@
 <body>
   <div class="shell">
     <header>
-      <div class="eyebrow">动态图形素材库 · HTML / CSS / JS</div>
+      <div class="topbar">
+        <div class="eyebrow">MOTION GRAPHIC LIBRARY · HTML / CSS / JS</div>
+        <nav class="lang" aria-label="Language / 语言"><span class="cur" aria-current="page" lang="en">English</span><a href="index.zh.html" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+      </div>
       <h1>动态图形素材库</h1>
       <p class="lead">
         根据 Nick Saraev 视频
@@ -128,23 +142,23 @@
         中描述的工作流重建：许多「会动的小网页」，录成短片后当作剪辑叠加素材。
       </p>
       <div class="note">
-        说明：这不是 Nick 私有素材包的直接下载（视频里没有公开 zip）。本库按片中口述重建视觉系统——纸色底、颗粒纹理、浮起卡片、Chakra Petch——并覆盖他点名演示的图形（提示词卡片 + 滑杆、委派树、HN 漏斗、地球、对比擦除），再按强调 / 流程 / 界面 / 说明 / 示意 五类扩展。
+        说明：这不是 Nick 私有素材包的直接下载（视频里没有公开 zip）。本库按片中口述重建视觉系统——纸色底、颗粒纹理、浮起卡片、Chakra Petch——并覆盖他点名演示的图形（prompt+slider、delegation tree、HN funnel、earth、compare wipe），再按 explanatory / illustrative / process / UI / emphasis 扩展。
       </div>
     </header>
 
     <div class="toolbar" id="filters">
       <button class="on" data-f="all">全部</button>
-      <button data-f="emphasis">强调</button>
-      <button data-f="process">流程</button>
-      <button data-f="ui">界面</button>
-      <button data-f="explanatory">说明</button>
-      <button data-f="illustrative">示意</button>
+      <button data-f="emphasis">Emphasis 强调</button>
+      <button data-f="process">Process 流程</button>
+      <button data-f="ui">UI 界面</button>
+      <button data-f="explanatory">Explanatory 解释</button>
+      <button data-f="illustrative">Illustrative 示意</button>
     </div>
 
     <div class="grid" id="grid"></div>
 
     <footer>
-      工作流备忘（片中 ~7:40–12:00）：先建库 → 把 A-roll 交给模型切时间戳 → 过滤口误/重录 → 把动态图形对上台词。<br/>
+      工作流备忘（片中 ~7:40–12:00）：先建库 → 把 A-roll 交给模型切时间戳 → 过滤口误/重录 → 把 GFX 对上台词。<br/>
       每个模板舞台均为 1920×1080，可在浏览器全屏录屏后导入剪辑软件。
     </footer>
   </div>
@@ -152,40 +166,38 @@
   <div class="drawer" id="drawer">
     <div class="preview">
       <div class="preview-bar">
-        <h3 id="pv-title">预览</h3>
+        <h3 id="pv-title">Preview</h3>
         <div class="actions">
-          <a id="pv-open" href="#" target="_blank" rel="noopener">新标签页打开</a>
+          <a id="pv-open" href="#" target="_blank" rel="noopener">新标签打开</a>
           <button class="ghost" id="pv-replay">重播</button>
           <button id="pv-close">关闭</button>
         </div>
       </div>
-      <div class="frame-wrap"><iframe id="pv-frame" title="模板预览"></iframe></div>
+      <div class="frame-wrap"><iframe id="pv-frame" title="template preview"></iframe></div>
       <div class="preview-foot" id="pv-meta"></div>
     </div>
   </div>
 
 <script>
 const TEMPLATES = [
-  { id:'prompt-slider', cat:'ui', title:'提示词卡片 + 滑杆', blurb:'提示词卡片 + 自主度滑杆', path:'templates/ui/prompt-slider.html', meta:'对应视频 ~19:47 · 滑杆 + 提示词卡片' },
-  { id:'compare-wipe', cat:'ui', title:'对比擦除', blurb:'源画面与 HTML 重建对比擦除', path:'templates/ui/compare-wipe.html', meta:'对应视频 ~20:11 · 对比擦除' },
-  { id:'code-window', cat:'ui', title:'代码窗口', blurb:'深色代码窗 · example-repo', path:'templates/ui/code-window.html', meta:'界面 / 代码窗口' },
-  { id:'lower-third', cat:'ui', title:'人名条', blurb:'人名条 + 人脸小窗占位', path:'templates/ui/lower-third.html', meta:'界面 / 人名条' },
-  { id:'delegation-tree', cat:'process', title:'委派树', blurb:'代理委派树', path:'templates/process/delegation-tree.html', meta:'对应视频 ~19:49 · 委派树' },
-  { id:'steps', cat:'process', title:'流程步骤', blurb:'AI 剪辑四步流水线', path:'templates/process/steps.html', meta:'对应视频 ~7:40–12:00 · 工作流' },
-  { id:'checklist', cat:'process', title:'检查清单', blurb:'逐项勾选动画', path:'templates/process/checklist.html', meta:'流程 / 检查清单' },
-  { id:'timeline', cat:'process', title:'时间线', blurb:'从复刻到 50 模板的时间线', path:'templates/process/timeline.html', meta:'流程 / 时间线' },
-  { id:'hn-funnel', cat:'explanatory', title:'Hacker News 漏斗', blurb:'HN 注意力漏斗', path:'templates/explanatory/hacker-news-funnel.html', meta:'对应视频 ~19:51 · HN 漏斗' },
-  { id:'funnel-stages', cat:'explanatory', title:'漏斗分层', blurb:'内容→成片漏斗层', path:'templates/explanatory/funnel-stages.html', meta:'说明 / 漏斗' },
-  { id:'org-chart', cat:'explanatory', title:'组织架构图', blurb:'5 子代理并行扩库', path:'templates/explanatory/org-chart.html', meta:'对应视频 ~29:11 · 子代理' },
-  { id:'earth', cat:'illustrative', title:'地球', blurb:'地球示意图形', path:'templates/illustrative/earth-globe.html', meta:'对应视频 ~19:25 · 地球图形' },
-  { id:'before-after', cat:'illustrative', title:'前后对比', blurb:'手动剪辑与素材库对比', path:'templates/illustrative/before-after.html', meta:'示意 / 对比' },
-  { id:'waveform', cat:'illustrative', title:'波形切点', blurb:'VAD 波形切点示意', path:'templates/illustrative/waveform.html', meta:'对应视频 ~10:03 · VAD' },
-  { id:'big-statement', cat:'emphasis', title:'大字宣言', blurb:'别再雇更多的人……', path:'templates/emphasis/big-statement.html', meta:'对应视频 ~29:42 · 强调' },
-  { id:'stat', cat:'emphasis', title:'大数字强调', blurb:'大数字强调', path:'templates/emphasis/stat-callout.html', meta:'强调 / 大数字' },
-  { id:'quote', cat:'emphasis', title:'金句卡片', blurb:'名言 / 观点卡片', path:'templates/emphasis/quote.html', meta:'对应视频 ~14:43 · 金句' },
+  { id:'prompt-slider', cat:'ui', title:'Prompt Card + Slider', blurb:'提示词卡片 + 自主度滑杆', path:'templates/ui/prompt-slider.html', meta:'~19:47 · slider + prompt card' },
+  { id:'compare-wipe', cat:'ui', title:'Compare Wipe', blurb:'源画面 vs HTML 重建对比擦除', path:'templates/ui/compare-wipe.html', meta:'~20:11 · compare wipe' },
+  { id:'code-window', cat:'ui', title:'Code Window', blurb:'深色代码窗 · example-repo', path:'templates/ui/code-window.html', meta:'UI / code window' },
+  { id:'lower-third', cat:'ui', title:'Lower Third', blurb:'人名条 + face-cam 占位', path:'templates/ui/lower-third.html', meta:'UI / lower-third' },
+  { id:'delegation-tree', cat:'process', title:'Delegation Tree', blurb:'代理委派树', path:'templates/process/delegation-tree.html', meta:'~19:49 · delegation tree' },
+  { id:'steps', cat:'process', title:'Process Steps', blurb:'AI 剪辑四步流水线', path:'templates/process/steps.html', meta:'~7:40–12:00 · workflow' },
+  { id:'checklist', cat:'process', title:'Checklist', blurb:'逐项勾选动画', path:'templates/process/checklist.html', meta:'process / checklist' },
+  { id:'timeline', cat:'process', title:'Timeline', blurb:'从复刻到 50 模板的时间线', path:'templates/process/timeline.html', meta:'process / timeline' },
+  { id:'hn-funnel', cat:'explanatory', title:'Hacker News Funnel', blurb:'HN 注意力漏斗', path:'templates/explanatory/hacker-news-funnel.html', meta:'~19:51 · HN funnel' },
+  { id:'funnel-stages', cat:'explanatory', title:'Funnel Stages', blurb:'内容→成片漏斗层', path:'templates/explanatory/funnel-stages.html', meta:'explanatory / funnel' },
+  { id:'org-chart', cat:'explanatory', title:'Org Chart', blurb:'5 子代理并行扩库', path:'templates/explanatory/org-chart.html', meta:'~29:11 · sub-agents' },
+  { id:'earth', cat:'illustrative', title:'Earth Globe', blurb:'地球强调图形', path:'templates/illustrative/earth-globe.html', meta:'~19:25 · earth graphic' },
+  { id:'before-after', cat:'illustrative', title:'Before / After', blurb:'手动剪辑 vs 素材库', path:'templates/illustrative/before-after.html', meta:'illustrative / compare' },
+  { id:'waveform', cat:'illustrative', title:'Waveform Cuts', blurb:'VAD 波形切点示意', path:'templates/illustrative/waveform.html', meta:'~10:03 · VAD' },
+  { id:'big-statement', cat:'emphasis', title:'Big Statement', blurb:'Stop hiring more people…', path:'templates/emphasis/big-statement.html', meta:'~29:42 · emphasis' },
+  { id:'stat', cat:'emphasis', title:'Stat Callout', blurb:'大数字强调', path:'templates/emphasis/stat-callout.html', meta:'emphasis / big number' },
+  { id:'quote', cat:'emphasis', title:'Quote Card', blurb:'名言 / 观点卡片', path:'templates/emphasis/quote.html', meta:'~14:43 · quote' },
 ];
-
-const CAT_LABEL = { emphasis:'强调', process:'流程', ui:'界面', explanatory:'说明', illustrative:'示意' };
 
 const grid = document.getElementById('grid');
 const drawer = document.getElementById('drawer');
@@ -201,7 +213,7 @@ function render(){
     el.innerHTML = `
       <div class="thumb"><iframe src="${t.path}" loading="lazy" tabindex="-1"></iframe></div>
       <div class="body">
-        <div class="cat">${CAT_LABEL[t.cat] || t.cat}</div>
+        <div class="cat">${t.cat}</div>
         <h2>${t.title}</h2>
         <p>${t.blurb} · ${t.meta}</p>
       </div>`;

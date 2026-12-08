@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>波形切点 · 示意</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { padding: 100px 120px; display:grid; align-content:center; gap: 40px; }
+  .head { position:relative; z-index:2; opacity:0; animation:fade .5s forwards; }
+  .head h1 { font-size:48px; margin-top:12px; }
+  .card {
+    position:relative; z-index:2; padding: 48px 56px; height: 420px;
+    opacity:0; animation:fade .55s .15s forwards;
+  }
+  .wave {
+    height: 220px; display:flex; align-items:center; gap: 6px; margin-top: 40px;
+  }
+  .bar {
+    flex:1; border-radius:6px; background: linear-gradient(180deg, var(--accent-soft), var(--accent));
+    transform-origin:center; animation: bob 1.2s ease-in-out infinite;
+  }
+  .cut {
+    position:absolute; top: 110px; bottom: 70px; width: 3px; background: #1c1915;
+    opacity:0; animation: show .3s forwards;
+  }
+  .cut::after {
+    content: attr(data-l); position:absolute; top:-28px; left:50%; transform:translateX(-50%);
+    font-size:16px; white-space:nowrap; color: var(--ink-faint);
+  }
+  .note { margin-top: 28px; font-size:22px; color: var(--ink-soft); }
+  @keyframes fade{to{opacity:1}}
+  @keyframes bob{50%{transform:scaleY(.55)}}
+  @keyframes show{to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain"></div>
+    <div class="head">
+      <div class="badge">示意 · example.org</div>
+      <h1>A-roll 波形上的 VAD 切点</h1>
+    </div>
+    <div class="card">
+      <div class="wave" id="wave"></div>
+      <div class="cut" style="left:28%" data-l="切点"></div>
+      <div class="cut" style="left:54%; animation-delay:.4s" data-l="切点"></div>
+      <div class="cut" style="left:71%; animation-delay:.7s" data-l="口误"></div>
+      <p class="note">静音低谷 → 分段边界。再过滤掉「我搞砸了」的片段。</p>
+    </div>
+    <div class="meta">对应视频 ~10:03 · 语音活动检测</div>
+  </div>
+</div>
+<script src="../../assets/fit.js?v=4"></script>
+<script>
+(function(){
+  const wave=document.getElementById('wave');
+  for(let i=0;i<64;i++){
+    const b=document.createElement('div');
+    b.className='bar';
+    const h=30+Math.abs(Math.sin(i*0.35))*70+Math.random()*40;
+    b.style.height=h+'%';
+    b.style.animationDelay=(i*0.03)+'s';
+    wave.appendChild(b);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>委派树 · 流程</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { padding: 80px 100px; }
+  .title { position: relative; z-index: 2; margin-bottom: 48px; opacity:0; animation: fade 0.5s forwards; }
+  .title .badge { margin-bottom: 18px; }
+  .title h1 { font-size: 52px; }
+  .tree {
+    position: relative; z-index: 2;
+    display: grid; place-items: center;
+    height: 760px;
+  }
+  svg { width: 1500px; height: 700px; overflow: visible; }
+  .node {
+    opacity: 0;
+    animation: pop 0.55s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .n1 { animation-delay: 0.2s; }
+  .n2 { animation-delay: 0.55s; }
+  .n3 { animation-delay: 0.7s; }
+  .n4 { animation-delay: 0.85s; }
+  .n5 { animation-delay: 1.05s; }
+  .n6 { animation-delay: 1.2s; }
+  .n7 { animation-delay: 1.35s; }
+  .line {
+    stroke: var(--accent);
+    stroke-width: 3;
+    fill: none;
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation: draw 0.8s ease forwards;
+  }
+  .l1 { animation-delay: 0.35s; }
+  .l2 { animation-delay: 0.5s; }
+  .l3 { animation-delay: 0.65s; }
+  .l4 { animation-delay: 0.95s; }
+  .l5 { animation-delay: 1.1s; }
+  .l6 { animation-delay: 1.25s; }
+  text { font-family: var(--font); }
+  @keyframes fade { to { opacity:1; } }
+  @keyframes pop { from { opacity:0; transform: scale(0.85); } to { opacity:1; transform: scale(1); } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain"></div>
+    <div class="title">
+      <div class="badge">流程 · example.org</div>
+      <h1>委派树</h1>
+    </div>
+    <div class="tree">
+      <svg viewBox="0 0 1500 700">
+        <path class="line l1" d="M750 90 L750 170" />
+        <path class="line l2" d="M750 250 L320 320" />
+        <path class="line l3" d="M750 250 L1180 320" />
+        <path class="line l4" d="M320 400 L160 480" />
+        <path class="line l5" d="M320 400 L480 480" />
+        <path class="line l6" d="M1180 400 L1180 480" />
+
+        <g class="node n1" transform="translate(750,60)">
+          <rect x="-140" y="-40" width="280" height="80" rx="16" fill="#fffdf8" stroke="rgba(28,25,21,0.12)" />
+          <text text-anchor="middle" y="8" font-size="26" font-weight="600" fill="#1c1915">主代理</text>
+        </g>
+        <g class="node n2" transform="translate(750,250)">
+          <rect x="-150" y="-40" width="300" height="80" rx="16" fill="#fffdf8" stroke="rgba(28,25,21,0.12)" />
+          <text text-anchor="middle" y="8" font-size="24" font-weight="600" fill="#1c1915">调度代理</text>
+        </g>
+        <g class="node n3" transform="translate(320,360)">
+          <rect x="-140" y="-40" width="280" height="80" rx="16" fill="#fffdf8" stroke="rgba(28,25,21,0.12)" />
+          <text text-anchor="middle" y="8" font-size="22" font-weight="600" fill="#1c1915">研究子代理</text>
+        </g>
+        <g class="node n4" transform="translate(1180,360)">
+          <rect x="-140" y="-40" width="280" height="80" rx="16" fill="#fffdf8" stroke="rgba(28,25,21,0.12)" />
+          <text text-anchor="middle" y="8" font-size="22" font-weight="600" fill="#1c1915">开发子代理</text>
+        </g>
+        <g class="node n5" transform="translate(160,540)">
+          <rect x="-110" y="-34" width="220" height="68" rx="14" fill="#f4efe6" stroke="rgba(196,92,38,0.35)" />
+          <text text-anchor="middle" y="6" font-size="18" fill="#8f3d12">网页抓取</text>
+        </g>
+        <g class="node n6" transform="translate(480,540)">
+          <rect x="-110" y="-34" width="220" height="68" rx="14" fill="#f4efe6" stroke="rgba(196,92,38,0.35)" />
+          <text text-anchor="middle" y="6" font-size="18" fill="#8f3d12">总结摘要</text>
+        </g>
+        <g class="node n7" transform="translate(1180,540)">
+          <rect x="-110" y="-34" width="220" height="68" rx="14" fill="#f4efe6" stroke="rgba(196,92,38,0.35)" />
+          <text text-anchor="middle" y="6" font-size="18" fill="#8f3d12">提交 PR</text>
+        </g>
+      </svg>
+    </div>
+    <div class="meta">对应视频 ~19:49 · 委派树</div>
+  </div>
+</div>
+<script src="../../assets/fit.js?v=4"></script>
+</body>
+</html>

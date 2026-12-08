@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>金句卡片 · 强调</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { display:grid; place-items:center; padding:90px; }
+  .card {
+    position:relative; z-index:2; width: 1320px; padding: 80px 90px;
+    opacity:0; transform:translateY(24px); animation:in .7s .1s forwards;
+  }
+  .mark {
+    font-size: 140px; line-height:0.6; color: var(--accent); opacity:.35; font-weight:700;
+  }
+  blockquote {
+    margin-top: 10px; font-size: 54px; line-height:1.2; font-weight:600;
+  }
+  footer {
+    margin-top: 36px; display:flex; align-items:center; gap:16px;
+    font-size: 22px; color: var(--ink-soft);
+  }
+  .avatar {
+    width: 48px; height:48px; border-radius:50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  }
+  @keyframes in{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain"></div>
+    <div class="card">
+      <div class="mark">“</div>
+      <blockquote>与其模仿所有人，不如成为别人模仿的那个人。</blockquote>
+      <footer>
+        <div class="avatar"></div>
+        <div>Nick Saraev · 谈打造属于自己的视觉风格 · example.org</div>
+      </footer>
+    </div>
+    <div class="meta">对应视频 ~14:43 · 风格主张金句</div>
+  </div>
+</div>
+<script src="../../assets/fit.js?v=4"></script>
+</body>
+</html>

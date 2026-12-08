@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>大数字强调 · 强调</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { display:grid; place-items:center; }
+  .wrap { position:relative; z-index:2; text-align:center; width: 1400px; }
+  .num {
+    font-size: 260px; font-weight:700; letter-spacing:-0.04em; line-height:0.9;
+    color: var(--accent-deep);
+    opacity:0; transform: scale(.85);
+    animation: pop .7s .1s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .unit { font-size: 72px; color: var(--accent); vertical-align: super; margin-left: 8px; }
+  h1 { font-size: 48px; margin-top: 24px; opacity:0; animation: fade .5s .45s forwards; }
+  p { margin-top: 18px; font-size: 26px; color: var(--ink-soft); opacity:0; animation: fade .5s .6s forwards; }
+  .cards { margin-top: 48px; display:flex; gap:20px; justify-content:center; opacity:0; animation: fade .5s .75s forwards; }
+  .cards .card { padding: 20px 28px; font-size: 20px; }
+  @keyframes pop{to{opacity:1;transform:none}}
+  @keyframes fade{to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain"></div>
+    <div class="wrap">
+      <div class="num" id="num">0<span class="unit">×</span></div>
+      <h1>用动态图形素材库，剪辑组装速度提升</h1>
+      <p>example.org · 基于 12 期周更视频测算</p>
+      <div class="cards">
+        <div class="card">A-roll 输入</div>
+        <div class="card">输出时间戳</div>
+        <div class="card">匹配模板</div>
+      </div>
+    </div>
+    <div class="meta">分类 · 强调 / 大数字</div>
+  </div>
+</div>
+<script src="../../assets/fit.js?v=4"></script>
+<script>
+(function(){
+  const el=document.getElementById('num');
+  let n=0; const t=setInterval(()=>{n+=0.2; if(n>=4.2){n=4.2; clearInterval(t);} el.innerHTML=n.toFixed(1)+'<span class="unit">×</span>';}, 40);
+})();
+</script>
+</body>
+</html>

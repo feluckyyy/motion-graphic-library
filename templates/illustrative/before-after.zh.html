@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>前后对比 · 示意</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { padding: 90px 110px; }
+  .head { position:relative; z-index:2; margin-bottom: 40px; opacity:0; animation:fade .5s forwards; }
+  .head h1 { font-size:48px; margin-top:12px; }
+  .cols {
+    position:relative; z-index:2; display:grid; grid-template-columns:1fr 80px 1fr; gap: 20px; align-items:stretch;
+  }
+  .panel {
+    padding: 40px; min-height: 520px; opacity:0; animation: rise .6s forwards;
+  }
+  .panel.before { animation-delay:.15s; background: #ebe4d6; }
+  .panel.after { animation-delay:.35s; }
+  .panel h2 { font-size:28px; margin-bottom: 24px; }
+  .panel ul { list-style:none; display:grid; gap:16px; }
+  .panel li {
+    padding: 16px 18px; border-radius:12px; background: rgba(255,255,255,.55);
+    font-size:22px; color: var(--ink-soft);
+  }
+  .panel.after li { background: rgba(196,92,38,.08); color: var(--ink); font-weight:500; }
+  .arrow {
+    display:grid; place-items:center; font-size:48px; color: var(--accent);
+    opacity:0; animation: fade .4s .4s forwards;
+  }
+  @keyframes fade{to{opacity:1}}
+  @keyframes rise{to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain"></div>
+    <div class="head">
+      <div class="badge">示意 · example.org</div>
+      <h1>手动剪辑与动态图形素材库对比</h1>
+    </div>
+    <div class="cols">
+      <div class="card panel before">
+        <h2>之前</h2>
+        <ul>
+          <li>四处找现成动效包</li>
+          <li>每条视频重做标题</li>
+          <li>风格一周一个样</li>
+          <li>打磨耗掉大量时间</li>
+        </ul>
+      </div>
+      <div class="arrow">→</div>
+      <div class="card panel after">
+        <h2>之后</h2>
+        <ul>
+          <li>可复用的 HTML 模板</li>
+          <li>按逐字稿匹配图形</li>
+          <li>纸色 + 颗粒已锁定</li>
+          <li>出片更多，风格统一</li>
+        </ul>
+      </div>
+    </div>
+    <div class="meta">分类 · 示意 / 对比卡片</div>
+  </div>
+</div>
+<script src="../../assets/fit.js?v=4"></script>
+</body>
+</html>

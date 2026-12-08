@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>动态图形素材库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f4efe6;
+    --paper-deep: #ebe4d6;
+    --ink: #1c1915;
+    --ink-soft: #4a443c;
+    --ink-faint: #8a8174;
+    --card: #fffdf8;
+    --accent: #c45c26;
+    --accent-deep: #8f3d12;
+    --line: rgba(28,25,21,.12);
+    --shadow: 0 16px 40px rgba(28,25,21,.1);
+    --font: "Chakra Petch", "Segoe UI", system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  }
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--paper);
+    min-height: 100vh;
+  }
+  body::before {
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.28; z-index:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 180px 180px; mix-blend-mode: multiply;
+  }
+  .shell { position:relative; z-index:1; max-width: 1280px; margin: 0 auto; padding: 48px 28px 80px; }
+  header { display:grid; gap: 18px; margin-bottom: 36px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .lang {
+    display:inline-flex; align-items:center; padding:4px; border-radius:999px;
+    background: var(--card); border:1px solid var(--line); box-shadow: var(--shadow-soft, 0 4px 12px rgba(28,25,21,.06));
+  }
+  .lang a, .lang span {
+    display:inline-flex; align-items:center; padding:6px 14px; border-radius:999px;
+    font-size:13px; font-weight:600; text-decoration:none; color: var(--ink-soft); letter-spacing:.02em;
+  }
+  .lang a:hover { color: var(--accent-deep); }
+  .lang .cur { background: var(--accent); color:#fff; }
+  .eyebrow {
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 8px 14px; border-radius:999px; width:max-content;
+    background: rgba(196,92,38,.12); color: var(--accent-deep);
+    font-size: 13px; font-weight:600; letter-spacing:.04em;
+  }
+  h1 { font-size: clamp(34px, 5vw, 56px); line-height:1.05; letter-spacing:-.02em; max-width: 16ch; }
+  .lead { font-size: 17px; line-height:1.6; color: var(--ink-soft); max-width: 62ch; }
+  .lead a { color: var(--accent-deep); }
+  .note {
+    margin-top: 8px; padding: 16px 18px; border-radius: 14px;
+    background: var(--card); border:1px solid var(--line); box-shadow: var(--shadow);
+    font-size: 14px; color: var(--ink-soft); line-height:1.55; max-width: 72ch;
+  }
+  .toolbar {
+    display:flex; flex-wrap:wrap; gap:10px; margin: 28px 0 22px;
+  }
+  .toolbar button {
+    border:1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 999px; padding: 10px 16px; font: inherit; font-size:14px; font-weight:600;
+    cursor:pointer; transition: .15s ease;
+  }
+  .toolbar button:hover { border-color: rgba(196,92,38,.35); }
+  .toolbar button.on { background: var(--accent); color:#fff; border-color: transparent; }
+  .grid {
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px;
+  }
+  .card {
+    background: var(--card); border:1px solid var(--line); border-radius: 18px;
+    overflow:hidden; box-shadow: var(--shadow); cursor:pointer; transition: transform .18s ease, box-shadow .18s ease;
+    display:flex; flex-direction:column;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 22px 50px rgba(28,25,21,.14); }
+  .thumb {
+    aspect-ratio: 16/9; background: var(--paper-deep); position:relative; overflow:hidden;
+  }
+  .thumb iframe {
+    position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none;
+  }
+  .body { padding: 16px 16px 18px; display:grid; gap: 8px; }
+  .cat {
+    font-size: 11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color: var(--accent-deep);
+  }
+  .body h2 { font-size: 18px; }
+  .body p { font-size: 13px; color: var(--ink-faint); line-height:1.45; }
+  .drawer {
+    position:fixed; inset:0; z-index:40; display:none; background: rgba(28,25,21,.55);
+    backdrop-filter: blur(6px); padding: 24px;
+  }
+  .drawer.open { display:grid; place-items:center; }
+  .preview {
+    width: min(1100px, 96vw); max-height: calc(100vh - 48px);
+    background: #1c1915; border-radius: 18px; overflow:hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.35);
+    display:flex; flex-direction:column; min-width:0;
+  }
+  .preview-bar {
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    padding: 14px 18px; background:#2a2520; color:#f4efe6;
+  }
+  .preview-bar h3 { font-size:16px; font-weight:600; }
+  .preview-bar .actions { display:flex; gap:8px; }
+  .preview-bar button, .preview-bar a {
+    border:0; border-radius:10px; padding:8px 12px; font:inherit; font-size:13px; font-weight:600;
+    cursor:pointer; text-decoration:none; color:#1c1915; background:#f4efe6;
+  }
+  .preview-bar button.ghost { background: transparent; color:#f4efe6; border:1px solid rgba(244,239,230,.25); }
+  .frame-wrap {
+    position:relative; width:100%; aspect-ratio:16/9; flex:0 1 auto;
+    min-width:0; min-height:0; overflow:hidden; background:#000;
+  }
+  /* Iframe fills the 16:9 wrap; each template's fit.js scales the 1920×1080
+     stage into the iframe viewport so the full graphic is always visible. */
+  #pv-frame {
+    position:absolute; inset:0; width:100%; height:100%; border:0; display:block;
+  }
+  .preview-foot { padding: 12px 18px; color:#b7aea2; font-size:12px; background:#221e19; }
+  footer {
+    margin-top: 48px; padding-top: 20px; border-top:1px solid var(--line);
+    font-size:13px; color: var(--ink-faint); line-height:1.5;
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="topbar">
+        <div class="eyebrow">动态图形素材库 · HTML / CSS / JS</div>
+        <nav class="lang" aria-label="语言 / Language"><a href="index.html" hreflang="en" lang="en">English</a><span class="cur" aria-current="page" lang="zh-CN">中文</span></nav>
+      </div>
+      <h1>动态图形素材库</h1>
+      <p class="lead">
+        根据 Nick Saraev 视频
+        <a href="https://www.youtube.com/watch?v=5C_l4yBFeq8" target="_blank" rel="noopener">AI Video Editing 1 Hour Course</a>
+        中描述的工作流重建：许多「会动的小网页」，录成短片后当作剪辑叠加素材。
+      </p>
+      <div class="note">
+        说明：这不是 Nick 私有素材包的直接下载（视频里没有公开 zip）。本库按片中口述重建视觉系统——纸色底、颗粒纹理、浮起卡片、Chakra Petch——并覆盖他点名演示的图形（提示词卡片 + 滑杆、委派树、HN 漏斗、地球、对比擦除），再按强调 / 流程 / 界面 / 说明 / 示意 五类扩展。
+      </div>
+    </header>
+
+    <div class="toolbar" id="filters">
+      <button class="on" data-f="all">全部</button>
+      <button data-f="emphasis">强调</button>
+      <button data-f="process">流程</button>
+      <button data-f="ui">界面</button>
+      <button data-f="explanatory">说明</button>
+      <button data-f="illustrative">示意</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <footer>
+      工作流备忘（片中 ~7:40–12:00）：先建库 → 把 A-roll 交给模型切时间戳 → 过滤口误/重录 → 把动态图形对上台词。<br/>
+      每个模板舞台均为 1920×1080，可在浏览器全屏录屏后导入剪辑软件。
+    </footer>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <div class="preview">
+      <div class="preview-bar">
+        <h3 id="pv-title">预览</h3>
+        <div class="actions">
+          <a id="pv-open" href="#" target="_blank" rel="noopener">新标签页打开</a>
+          <button class="ghost" id="pv-replay">重播</button>
+          <button id="pv-close">关闭</button>
+        </div>
+      </div>
+      <div class="frame-wrap"><iframe id="pv-frame" title="模板预览"></iframe></div>
+      <div class="preview-foot" id="pv-meta"></div>
+    </div>
+  </div>
+
+<script>
+const TEMPLATES = [
+  { id:'prompt-slider', cat:'ui', title:'提示词卡片 + 滑杆', blurb:'提示词卡片 + 自主度滑杆', path:'templates/ui/prompt-slider.zh.html', meta:'对应视频 ~19:47 · 滑杆 + 提示词卡片' },
+  { id:'compare-wipe', cat:'ui', title:'对比擦除', blurb:'源画面与 HTML 重建对比擦除', path:'templates/ui/compare-wipe.zh.html', meta:'对应视频 ~20:11 · 对比擦除' },
+  { id:'code-window', cat:'ui', title:'代码窗口', blurb:'深色代码窗 · example-repo', path:'templates/ui/code-window.zh.html', meta:'界面 / 代码窗口' },
+  { id:'lower-third', cat:'ui', title:'人名条', blurb:'人名条 + 人脸小窗占位', path:'templates/ui/lower-third.zh.html', meta:'界面 / 人名条' },
+  { id:'delegation-tree', cat:'process', title:'委派树', blurb:'代理委派树', path:'templates/process/delegation-tree.zh.html', meta:'对应视频 ~19:49 · 委派树' },
+  { id:'steps', cat:'process', title:'流程步骤', blurb:'AI 剪辑四步流水线', path:'templates/process/steps.zh.html', meta:'对应视频 ~7:40–12:00 · 工作流' },
+  { id:'checklist', cat:'process', title:'检查清单', blurb:'逐项勾选动画', path:'templates/process/checklist.zh.html', meta:'流程 / 检查清单' },
+  { id:'timeline', cat:'process', title:'时间线', blurb:'从复刻到 50 模板的时间线', path:'templates/process/timeline.zh.html', meta:'流程 / 时间线' },
+  { id:'hn-funnel', cat:'explanatory', title:'Hacker News 漏斗', blurb:'HN 注意力漏斗', path:'templates/explanatory/hacker-news-funnel.zh.html', meta:'对应视频 ~19:51 · HN 漏斗' },
+  { id:'funnel-stages', cat:'explanatory', title:'漏斗分层', blurb:'内容→成片漏斗层', path:'templates/explanatory/funnel-stages.zh.html', meta:'说明 / 漏斗' },
+  { id:'org-chart', cat:'explanatory', title:'组织架构图', blurb:'5 子代理并行扩库', path:'templates/explanatory/org-chart.zh.html', meta:'对应视频 ~29:11 · 子代理' },
+  { id:'earth', cat:'illustrative', title:'地球', blurb:'地球示意图形', path:'templates/illustrative/earth-globe.zh.html', meta:'对应视频 ~19:25 · 地球图形' },
+  { id:'before-after', cat:'illustrative', title:'前后对比', blurb:'手动剪辑与素材库对比', path:'templates/illustrative/before-after.zh.html', meta:'示意 / 对比' },
+  { id:'waveform', cat:'illustrative', title:'波形切点', blurb:'VAD 波形切点示意', path:'templates/illustrative/waveform.zh.html', meta:'对应视频 ~10:03 · VAD' },
+  { id:'big-statement', cat:'emphasis', title:'大字宣言', blurb:'别再雇更多的人……', path:'templates/emphasis/big-statement.zh.html', meta:'对应视频 ~29:42 · 强调' },
+  { id:'stat', cat:'emphasis', title:'大数字强调', blurb:'大数字强调', path:'templates/emphasis/stat-callout.zh.html', meta:'强调 / 大数字' },
+  { id:'quote', cat:'emphasis', title:'金句卡片', blurb:'名言 / 观点卡片', path:'templates/emphasis/quote.zh.html', meta:'对应视频 ~14:43 · 金句' },
+];
+
+const CAT_LABEL = { emphasis:'强调', process:'流程', ui:'界面', explanatory:'说明', illustrative:'示意' };
+
+const grid = document.getElementById('grid');
+const drawer = document.getElementById('drawer');
+const frame = document.getElementById('pv-frame');
+let currentFilter = 'all';
+
+function render(){
+  grid.innerHTML = '';
+  TEMPLATES.filter(t => currentFilter==='all' || t.cat===currentFilter).forEach(t => {
+    const el = document.createElement('article');
+    el.className = 'card';
+    el.dataset.cat = t.cat;
+    el.innerHTML = `
+      <div class="thumb"><iframe src="${t.path}" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="body">
+        <div class="cat">${CAT_LABEL[t.cat] || t.cat}</div>
+        <h2>${t.title}</h2>
+        <p>${t.blurb} · ${t.meta}</p>
+      </div>`;
+    el.addEventListener('click', () => openPreview(t));
+    grid.appendChild(el);
+  });
+}
+
+function openPreview(t){
+  document.getElementById('pv-title').textContent = t.title;
+  document.getElementById('pv-meta').textContent = t.meta + ' · ' + t.path;
+  document.getElementById('pv-open').href = t.path;
+  // cache-bust so the drawer always picks up the latest fit.js
+  frame.src = t.path + (t.path.includes('?') ? '&' : '?') + 'pv=' + Date.now();
+  drawer.classList.add('open');
+}
+function closePreview(){
+  drawer.classList.remove('open');
+  frame.src = 'about:blank';
+}
+
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('button'); if(!btn) return;
+  currentFilter = btn.dataset.f;
+  [...document.getElementById('filters').children].forEach(b => b.classList.toggle('on', b===btn));
+  render();
+});
+document.getElementById('pv-close').onclick = closePreview;
+document.getElementById('pv-replay').onclick = () => {
+  const src = frame.src.split('?')[0];
+  frame.src = src + '?pv=' + Date.now();
+};
+drawer.addEventListener('click', e => { if (e.target === drawer) closePreview(); });
+window.addEventListener('keydown', e => { if (e.key==='Escape') closePreview(); });
+render();
+</script>
+</body>
+</html>

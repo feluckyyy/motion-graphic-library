@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>大字宣言 · 强调</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { display:grid; place-items:center; padding: 80px; }
+  .card {
+    position:relative; z-index:2; width: 1480px; padding: 90px 100px;
+    opacity:0; transform: translateY(28px) scale(.98);
+    animation: in .75s .15s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .outline {
+    position:absolute; inset: 24px; border: 2px solid rgba(196,92,38,.35);
+    border-radius: 14px; pointer-events:none;
+    animation: pulse 2.4s .8s ease-in-out infinite;
+  }
+  .badge { margin-bottom: 28px; }
+  h1 {
+    font-size: 78px; line-height: 1.08; max-width: 16ch;
+  }
+  h1 span {
+    color: var(--accent-deep);
+    display:inline-block;
+    border-bottom: 6px solid rgba(196,92,38,.35);
+  }
+  .sub {
+    margin-top: 36px; font-size: 28px; color: var(--ink-soft); max-width: 40ch;
+  }
+  @keyframes in{to{opacity:1;transform:none}}
+  @keyframes pulse{50%{opacity:.55}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain"></div>
+    <div class="card">
+      <div class="outline"></div>
+      <div class="badge">强调 · example.org</div>
+      <h1>别再雇更多的人，<span>去搭建更好的系统</span></h1>
+      <p class="sub">把素材库扩展到约 50 个模板时，生成的强调卡片之一。</p>
+    </div>
+    <div class="meta">对应视频 ~29:42 · 强调类示例</div>
+  </div>
+</div>
+<script src="../../assets/fit.js?v=4"></script>
+</body>
+</html>

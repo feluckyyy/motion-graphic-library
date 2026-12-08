@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>对比擦除 · 界面</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { padding: 80px 100px; display:grid; align-content:center; gap: 28px; }
+  .head { position:relative; z-index:3; opacity:0; animation:fade .5s forwards; }
+  .head h1 { font-size:48px; margin-top:12px; }
+  .frame {
+    position: relative; z-index:2; height: 720px; border-radius: 24px; overflow:hidden;
+    box-shadow: var(--shadow); border:1px solid var(--line);
+    opacity:0; animation:fade .6s .15s forwards;
+  }
+  .pane {
+    position:absolute; inset:0; display:grid; place-items:center;
+    font-size: 56px; font-weight:700;
+  }
+  .before { background: #2a2621; color: #f4efe6; }
+  .after {
+    background: var(--paper);
+    color: var(--ink);
+    clip-path: inset(0 100% 0 0);
+    animation: wipe 2.4s .5s cubic-bezier(.4,.0,.2,1) infinite alternate;
+  }
+  .after .inner { text-align:center; }
+  .after .tag { display:inline-block; margin-top:18px; font-size:22px; color:var(--accent-deep); font-weight:600; }
+  .handle {
+    position:absolute; top:0; bottom:0; width:4px; background: var(--accent);
+    left: 0%;
+    animation: handle 2.4s .5s cubic-bezier(.4,.0,.2,1) infinite alternate;
+    z-index:5;
+  }
+  .handle::after {
+    content:""; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:44px; height:44px; border-radius:50%; background:var(--card);
+    border: 3px solid var(--accent); box-shadow: var(--shadow-soft);
+  }
+  .labels {
+    position:absolute; inset:28px 32px auto 32px; display:flex; justify-content:space-between; z-index:6;
+    font-size:20px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
+  }
+  .labels span:first-child { color: #cfc6b8; }
+  .labels span:last-child { color: var(--accent-deep); }
+  @keyframes fade{to{opacity:1}}
+  @keyframes wipe{to{clip-path: inset(0 0 0 0)}}
+  @keyframes handle{to{left:100%}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain"></div>
+    <div class="head">
+      <div class="badge">界面 · example.org</div>
+      <h1>对比擦除 · 重建与源画面对照</h1>
+    </div>
+    <div class="frame">
+      <div class="labels"><span>源画面</span><span>HTML 重建</span></div>
+      <div class="pane before">原始录屏</div>
+      <div class="pane after">
+        <div class="inner">像素级对齐的 SVG<br/><span class="tag">example-repo · 1920×1080</span></div>
+      </div>
+      <div class="handle"></div>
+    </div>
+    <div class="meta">对应视频 ~20:11 · 对比擦除</div>
+  </div>
+</div>
+<script src="../../assets/fit.js?v=4"></script>
+</body>
+</html>

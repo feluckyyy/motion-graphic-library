@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>流程步骤 · 流程</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { padding: 90px 110px; }
+  .head { position:relative; z-index:2; margin-bottom: 56px; opacity:0; animation:fade .5s forwards; }
+  .head h1 { font-size:48px; margin-top:12px; }
+  .steps {
+    position:relative; z-index:2; display:grid; grid-template-columns: repeat(4,1fr); gap: 28px;
+  }
+  .step {
+    padding: 36px 32px; min-height: 360px;
+    opacity:0; transform:translateY(24px);
+    animation: rise .55s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .step:nth-child(1){animation-delay:.15s}
+  .step:nth-child(2){animation-delay:.3s}
+  .step:nth-child(3){animation-delay:.45s}
+  .step:nth-child(4){animation-delay:.6s}
+  .n {
+    width:56px; height:56px; border-radius:50%; display:grid; place-items:center;
+    background: rgba(196,92,38,.12); color: var(--accent-deep); font-weight:700; font-size:24px;
+    margin-bottom: 28px;
+  }
+  h2 { font-size: 30px; margin-bottom: 14px; }
+  p { font-size: 20px; color: var(--ink-soft); line-height:1.45; }
+  @keyframes fade{to{opacity:1}}
+  @keyframes rise{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain"></div>
+    <div class="head">
+      <div class="badge">流程 · example.org</div>
+      <h1>AI 剪辑流水线</h1>
+    </div>
+    <div class="steps">
+      <div class="card step"><div class="n">1</div><h2>搭建动态图形库</h2><p>用 HTML + CSS + JS 做模板，把每个动画录成短片。</p></div>
+      <div class="card step"><div class="n">2</div><h2>喂入 A-roll</h2><p>把口播素材交给 Claude，拿到带时间戳的切点和逐字稿。</p></div>
+      <div class="card step"><div class="n">3</div><h2>过滤口误</h2><p>按剪辑准则去掉重录、重复和「我搞砸了」的片段。</p></div>
+      <div class="card step"><div class="n">4</div><h2>匹配图形</h2><p>选出与台词内容匹配的模板，铺到时间线上。</p></div>
+    </div>
+    <div class="meta">对应视频 ~7:40–12:00 · 工作流步骤</div>
+  </div>
+</div>
+<script src="../../assets/fit.js?v=4"></script>
+</body>
+</html>

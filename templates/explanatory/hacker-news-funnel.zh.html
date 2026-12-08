@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>Hacker News 漏斗 · 说明</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/shared.css" />
+<style>
+  .stage { padding: 90px 120px; }
+  .head { position:relative; z-index:2; margin-bottom: 50px; opacity:0; animation:fade .5s forwards; }
+  .head h1 { font-size: 48px; margin-top: 14px; }
+  .funnel { position:relative; z-index:2; display:grid; gap:18px; width: 1400px; margin: 0 auto; }
+  .row {
+    display:grid; grid-template-columns: 220px 1fr 120px; align-items:center; gap: 24px;
+    opacity:0; transform: translateY(18px);
+    animation: rise .55s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .row:nth-child(1){animation-delay:.15s}
+  .row:nth-child(2){animation-delay:.35s}
+  .row:nth-child(3){animation-delay:.55s}
+  .row:nth-child(4){animation-delay:.75s}
+  .row:nth-child(5){animation-delay:.95s}
+  .label { font-size: 22px; font-weight:600; }
+  .bar-wrap { height: 64px; display:flex; justify-content:center; }
+  .bar {
+    height:100%; border-radius: 14px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+    box-shadow: var(--shadow-soft);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:600; font-size:20px;
+    width: var(--w); max-width:100%;
+    transform-origin: center;
+  }
+  .count { font-size: 26px; font-weight:700; color: var(--accent-deep); text-align:right; }
+  @keyframes fade{to{opacity:1}}
+  @keyframes rise{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="grain"></div>
+    <div class="head">
+      <div class="badge">说明 · example.org</div>
+      <h1>Hacker News 注意力漏斗</h1>
+    </div>
+    <div class="funnel">
+      <div class="row"><div class="label">首页曝光</div><div class="bar-wrap"><div class="bar" style="--w:100%">展示次数</div></div><div class="count">100%</div></div>
+      <div class="row"><div class="label">点击</div><div class="bar-wrap"><div class="bar" style="--w:62%">打开链接</div></div><div class="count">62%</div></div>
+      <div class="row"><div class="label">滚动深度</div><div class="bar-wrap"><div class="bar" style="--w:38%">读过首屏</div></div><div class="count">38%</div></div>
+      <div class="row"><div class="label">评论</div><div class="bar-wrap"><div class="bar" style="--w:18%">参与讨论</div></div><div class="count">18%</div></div>
+      <div class="row"><div class="label">收藏 / 分享</div><div class="bar-wrap"><div class="bar" style="--w:7%">扩散</div></div><div class="count">7%</div></div>
+    </div>
+    <div class="meta">对应视频 ~19:51 · Hacker News 漏斗</div>
+  </div>
+</div>
+<script src="../../assets/fit.js?v=4"></script>
+</body>
+</html>
